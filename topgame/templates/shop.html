@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TopGame.shop — เติมเกมราคาถูก ส่งไว 24 ชม.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="logo" onclick="navigateTo('home')">
+      <div class="logo-mark" id="navLogoMark">TG</div>
+      <div class="logo-text" id="navLogoText">
+        TopGame.shop
+        <small>เติมเกมราคาถูก</small>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" onclick="navigateTo('home')">เกมทั้งหมด</a>
+      <a class="nav-link" href="#how" onclick="event.preventDefault(); navigateTo('home'); setTimeout(() => document.getElementById('how').scrollIntoView({behavior:'smooth'}), 100);">วิธีสั่งซื้อ</a>
+
+      <!-- Account: shows different content based on login state -->
+      <div id="navAccount">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">⚡ ส่งไอเทมไวสุดในไทย</div>
+      <h1>เติมเกม <span class="accent">ราคาถูก</span><br>ส่งไว 24 ชั่วโมง</h1>
+      <p id="heroTagline">เลือกเกมที่ต้องการเติม กรอกข้อมูล โอนเงิน รอรับไอเทมได้ภายใน 5 นาที</p>
+      <div class="hero-stats">
+        <div><div class="hero-stat-num" id="statGames">0</div><div class="hero-stat-label">เกมในระบบ</div></div>
+        <div><div class="hero-stat-num">15K+</div><div class="hero-stat-label">ออเดอร์สำเร็จ</div></div>
+        <div><div class="hero-stat-num">4.9★</div><div class="hero-stat-label">คะแนนรีวิว</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div><h2>เลือกเกมที่ต้องการ</h2><p>คลิกเกมเพื่อดูแพ็คเกจและสั่งซื้อ</p></div>
+      </div>
+      <div class="games-grid" id="homeGamesGrid"></div>
+
+      <div class="trust-strip">
+        <div class="trust-item">
+          <div class="trust-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <div class="trust-text"><strong>ส่งไอเทมไว</strong><small>เฉลี่ย 5–30 นาที</small></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+          <div class="trust-text"><strong>ปลอดภัย 100%</strong><small>ตรวจสลิปอัตโนมัติ</small></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></div>
+          <div class="trust-text"><strong>ทุกธนาคาร</strong><small>+ TrueMoney</small></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg></div>
+          <div class="trust-text"><strong>แอดมิน 24 ชม.</strong><small>ทักไลน์ได้ตลอด</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO ORDER -->
+  <section class="section how-section" id="how">
+    <div class="container">
+      <div class="section-header" style="justify-content: center; text-align: center;">
+        <div>
+          <h2>วิธีสั่งซื้อ</h2>
+          <p>ขั้นตอนง่ายๆ เพียงไม่กี่นาที</p>
+        </div>
+      </div>
+      <div id="howToOrderContent" class="how-content"></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-order">
+  <div class="container">
+    <div class="breadcrumb">
+      <a onclick="navigateTo('home')">หน้าแรก</a> <span>›</span>
+      <span class="current" id="orderBreadcrumb">เกม</span>
+    </div>
+    <div class="order-layout">
+      <div class="order-main">
+        <div class="game-header">
+          <div class="game-header-cover" id="orderGameCover"></div>
+          <div><h2 id="orderGameName"></h2><p id="orderGameDesc"></p></div>
+        </div>
+        <div class="step-label"><div class="step-num">1</div><div class="step-label-text">เลือกแพ็คเกจ</div></div>
+        <div class="package-grid" id="packageGrid"></div>
+        <div class="step-label"><div class="step-num">2</div><div class="step-label-text">กรอกข้อมูลผู้เล่น</div></div>
+        <div id="customerFields"></div>
+        <div class="step-label"><div class="step-num">3</div><div class="step-label-text">เบอร์ติดต่อกลับ</div></div>
+        <input type="text" id="contactInput" placeholder="08x-xxx-xxxx (สำหรับติดต่อกลับหากมีปัญหา)">
+      </div>
+      <aside class="order-sidebar">
+        <div class="summary-title">สรุปคำสั่งซื้อ</div>
+        <div class="summary-row"><span>เกม</span><span id="sumGame">—</span></div>
+        <div class="summary-row"><span>แพ็คเกจ</span><span id="sumPackage">—</span></div>
+        <div class="summary-total">
+          <span>รวมทั้งสิ้น</span>
+          <div class="total-amount" id="sumTotal">0 ฿</div>
+        </div>
+        <button class="btn-primary-lg" id="orderConfirmBtn" onclick="confirmOrder()" disabled>ยืนยันคำสั่งซื้อ</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-payment">
+  <div class="container">
+    <div class="breadcrumb"><a onclick="navigateTo('home')">หน้าแรก</a> <span>›</span> <span class="current">ชำระเงิน</span></div>
+    <div class="payment-card">
+      <div class="payment-header">
+        <div class="order-number" id="payOrderId">#TG-0000</div>
+        <h2>โอนเงินเพื่อยืนยันการสั่งซื้อ</h2>
+        <p>โอนตามจำนวนด้านล่าง แล้วอัปโหลดสลิป</p>
+      </div>
+      <div class="bank-card">
+        <div class="bank-icon-wrap" id="payBankIconWrap" style="display:none;">
+          <img id="payBankIcon" src="" alt="bank">
+        </div>
+        <div class="bank-row">
+          <div class="bank-name" id="payBankName">ธนาคาร</div>
+          <div class="bank-amount" id="payAmount">0 ฿</div>
+        </div>
+        <div class="bank-account mono" id="payAccount">000-0-00000-0</div>
+        <div class="bank-holder" id="payHolder">ชื่อบัญชี</div>
+        <button class="copy-btn" onclick="copyAccount()">📋 คัดลอกเลขบัญชี</button>
+      </div>
+      <div class="step-label" style="margin-top: 24px;"><div class="step-num">!</div><div class="step-label-text">อัปโหลดสลิปการโอน</div></div>
+      <label class="upload-area" id="slipUpload" for="slipFile">
+        <span class="upload-text">📷 คลิกเพื่อเลือกรูปสลิป</span>
+        <input type="file" id="slipFile" accept="image/*">
+      </label>
+      <button class="btn-primary-lg" id="paymentSubmitBtn" onclick="submitPayment()" disabled>แจ้งชำระเงิน</button>
+      <button class="btn-secondary-lg" onclick="navigateTo('home')">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-my-orders">
+  <div class="container">
+    <div class="breadcrumb"><a onclick="navigateTo('home')">หน้าแรก</a> <span>›</span> <span class="current">ออเดอร์ของฉัน</span></div>
+    <div style="margin-top: 32px;">
+      <h2 style="font-size: 28px; margin-bottom: 6px;">ออเดอร์ของฉัน</h2>
+      <p style="color: var(--text-muted); margin-bottom: 24px;">ประวัติการสั่งซื้อทั้งหมด</p>
+      <div id="myOrdersList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-success">
+  <div class="container">
+    <div class="success-card">
+      <div class="success-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h2>แจ้งชำระเงินสำเร็จ</h2>
+      <p>แอดมินจะตรวจสอบสลิปและส่งไอเทมภายใน 5–30 นาที</p>
+      <div class="success-info" id="successInfo"></div>
+      <button class="btn-primary-lg" onclick="navigateTo('home')">เติมเกมต่อ</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div id="footerShop">© TopGame.shop — เติมเกมราคาถูก</div>
+    <div style="margin-top: 8px; font-size: 11px;">Powered by Flask + SQLite</div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal" style="max-width: 420px;">
+    <div class="modal-header">
+      <h3>เข้าสู่ระบบ</h3>
+      <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="customerLoginForm" onsubmit="event.preventDefault(); customerLogin();">
+        <div class="form-group">
+          <label>ชื่อผู้ใช้</label>
+          <input type="text" id="loginUsername" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label>รหัสผ่าน</label>
+          <input type="password" id="loginPassword" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn-primary-lg" style="margin-top: 8px;">เข้าสู่ระบบ</button>
+      </form>
+      <p style="text-align: center; margin-top: 18px; color: var(--text-muted); font-size: 13px;">
+        ยังไม่มีบัญชี?
+        <a onclick="closeModal('loginModal'); openModal('registerModal')" style="color: var(--accent); cursor: pointer; font-weight: 600;">สมัครสมาชิก</a>
+      </p>
+      <div style="margin-top: 14px; padding: 10px 12px; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 8px; font-size: 12px; color: var(--text-muted); text-align: center;">
+        Demo → user: <code style="color: var(--accent);">demo</code> / pass: <code style="color: var(--accent);">demo1234</code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal" style="max-width: 460px;">
+    <div class="modal-header">
+      <h3>สมัครสมาชิก</h3>
+      <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="customerRegisterForm" onsubmit="event.preventDefault(); customerRegister();">
+        <div class="form-group">
+          <label>ชื่อผู้ใช้ <span style="color: var(--danger);">*</span></label>
+          <input type="text" id="regUsername" placeholder="อย่างน้อย 3 ตัวอักษร" required minlength="3">
+        </div>
+        <div class="form-group">
+          <label>รหัสผ่าน <span style="color: var(--danger);">*</span></label>
+          <input type="password" id="regPassword" placeholder="อย่างน้อย 6 ตัวอักษร" required minlength="6">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>อีเมล</label>
+            <input type="email" id="regEmail" placeholder="ไม่บังคับ">
+          </div>
+          <div class="form-group">
+            <label>เบอร์โทร</label>
+            <input type="tel" id="regPhone" placeholder="08x-xxx-xxxx">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary-lg" style="margin-top: 8px;">สมัครสมาชิก</button>
+      </form>
+      <p style="text-align: center; margin-top: 18px; color: var(--text-muted); font-size: 13px;">
+        มีบัญชีอยู่แล้ว?
+        <a onclick="closeModal('registerModal'); openModal('loginModal')" style="color: var(--accent); cursor: pointer; font-weight: 600;">เข้าสู่ระบบ</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/shop.js') }}"></script>
+</body>
+</html>

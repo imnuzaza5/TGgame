@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TopGame Admin — ระบบจัดการ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-logo-mark">TG</div>
+      <div>
+        <div style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 16px;">TopGame Admin</div>
+        <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Control Panel</div>
+      </div>
+    </div>
+    <h1>เข้าสู่ระบบ</h1>
+    <p>กรอกข้อมูลเพื่อเข้าสู่หน้าแอดมิน</p>
+    <form id="loginForm">
+      <label>ชื่อผู้ใช้</label>
+      <input type="text" id="loginUser" value="admin" autocomplete="username">
+      <label>รหัสผ่าน</label>
+      <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+      <button type="submit" class="login-btn">เข้าสู่ระบบ</button>
+    </form>
+    <div class="login-hint">
+      Default → user: <code>admin</code> / pass: <code>admin123</code>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- Mobile sidebar overlay -->
+  <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">TG</div>
+      <div class="sidebar-logo-text">
+        TopGame
+        <small>Admin Panel</small>
+      </div>
+    </div>
+
+    <div class="nav-section">หลัก</div>
+    <button class="nav-item active" data-page="dashboard">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      แดชบอร์ด
+    </button>
+    <button class="nav-item" data-page="orders">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+      ออเดอร์
+    </button>
+
+    <div class="nav-section">จัดการ</div>
+    <button class="nav-item" data-page="games">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      เกม
+    </button>
+    <button class="nav-item" data-page="packages">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+      แพ็คเกจ
+    </button>
+    <button class="nav-item" data-page="settings">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      ตั้งค่าร้าน
+    </button>
+
+    <div class="sidebar-footer">
+      <button class="nav-item" id="logoutBtn">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        ออกจากระบบ
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- Mobile header (only visible on small screens) -->
+    <div class="mobile-header">
+      <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="เปิดเมนู">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="mobile-header-logo">
+        <div class="sidebar-logo-mark">TG</div>
+        <span>TopGame Admin</span>
+      </div>
+    </div>
+
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div><h1>แดชบอร์ด</h1><p>ภาพรวมร้านของคุณวันนี้</p></div>
+      </div>
+      <div class="stats-grid" id="dashStats"></div>
+      <div class="card">
+        <div class="card-header">
+          <h2>ออเดอร์ล่าสุด</h2>
+          <button class="btn btn-sm" onclick="navigateTo('orders')">ดูทั้งหมด →</button>
+        </div>
+        <div id="dashOrdersTable"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-orders">
+      <div class="page-header">
+        <div><h1>ออเดอร์ทั้งหมด</h1><p>จัดการคำสั่งซื้อ ตรวจสลิป และอนุมัติการชำระเงิน</p></div>
+        <button class="btn btn-primary" onclick="openModal('exportModal')">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Export CSV
+        </button>
+      </div>
+      <div class="card"><div id="ordersTable"></div></div>
+    </section>
+
+    <section class="page" id="page-games">
+      <div class="page-header">
+        <div><h1>จัดการเกม</h1><p>เพิ่ม แก้ไข และลบเกมที่เปิดให้เติม</p></div>
+        <button class="btn btn-primary" onclick="openGameModal()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" d="M12 4v16m8-8H4"/></svg>
+          เพิ่มเกมใหม่
+        </button>
+      </div>
+      <div class="games-grid" id="gamesGrid"></div>
+    </section>
+
+    <section class="page" id="page-packages">
+      <div class="page-header">
+        <div><h1>จัดการแพ็คเกจ</h1><p>ตั้งราคาและรายการเติมของแต่ละเกม</p></div>
+        <button class="btn btn-primary" onclick="openPackageModal()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" d="M12 4v16m8-8H4"/></svg>
+          เพิ่มแพ็คเกจ
+        </button>
+      </div>
+      <div class="packages-toolbar">
+        <label style="color: var(--text-muted); font-size: 13px;">เลือกเกม:</label>
+        <select id="packageGameFilter" onchange="renderPackages()"></select>
+      </div>
+      <div class="card"><div id="packagesTable"></div></div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-header">
+        <div><h1>ตั้งค่าร้าน</h1><p>ข้อมูลร้านและบัญชีรับโอน</p></div>
+      </div>
+      <div class="settings-grid">
+        <div class="card">
+          <div class="card-header"><h2>โลโก้ร้าน</h2></div>
+          <div class="card-body">
+            <div style="display: flex; gap: 20px; align-items: flex-start;">
+              <div id="logoPreview" style="width: 100px; height: 100px; border-radius: 16px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Sora', sans-serif; font-weight: 800; font-size: 32px; color: var(--bg); overflow: hidden; flex-shrink: 0;">
+                TG
+              </div>
+              <div style="flex: 1;">
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">อัปโหลดโลโก้ของร้านคุณ — รูปสี่เหลี่ยมจตุรัสจะดูดีที่สุด (เช่น 256x256 px) ขนาดไม่เกิน 2MB</p>
+                <div style="display: flex; gap: 8px;">
+                  <label class="btn btn-primary" for="logoFile" style="cursor: pointer;">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    เลือกไฟล์
+                    <input type="file" id="logoFile" accept="image/*" style="display: none;">
+                  </label>
+                  <button class="btn btn-danger btn-sm" onclick="removeLogo()" id="removeLogoBtn">ลบโลโก้</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>ข้อมูลร้านค้า</h2></div>
+          <div class="card-body">
+            <div class="form-group"><label>ชื่อร้าน</label><input type="text" id="setShopName"></div>
+            <div class="form-group"><label>คำอธิบายสั้นๆ</label><input type="text" id="setShopTagline"></div>
+            <div class="form-group"><label>เบอร์ติดต่อ / ไลน์</label><input type="text" id="setContact"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>บัญชีรับโอน</h2></div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>ไอคอนธนาคาร (แสดงในหน้าโอนเงิน)</label>
+              <div style="display: flex; gap: 16px; align-items: center;">
+                <div id="bankIconPreview" style="width: 64px; height: 64px; border-radius: 12px; background: var(--bg); border: 1px dashed var(--border-strong); display: flex; align-items: center; justify-content: center; color: var(--text-dim); font-size: 11px; overflow: hidden; flex-shrink: 0;">
+                  ไม่มี
+                </div>
+                <div style="flex: 1; display: flex; gap: 8px;">
+                  <label class="btn btn-sm" for="bankIconFile" style="cursor: pointer;">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    เลือกไฟล์
+                    <input type="file" id="bankIconFile" accept="image/*" style="display: none;">
+                  </label>
+                  <button class="btn btn-sm btn-danger" onclick="removeBankIcon()">ลบไอคอน</button>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>ธนาคาร</label>
+                <select id="setBank">
+                  <option>ไทยพาณิชย์ (SCB)</option>
+                  <option>กสิกรไทย (KBank)</option>
+                  <option>กรุงเทพ (BBL)</option>
+                  <option>กรุงไทย (KTB)</option>
+                  <option>กรุงศรี (BAY)</option>
+                  <option>ทหารไทยธนชาต (TTB)</option>
+                  <option>TrueMoney Wallet</option>
+                </select>
+              </div>
+              <div class="form-group"><label>เลขที่บัญชี</label><input type="text" id="setAccountNumber" class="mono"></div>
+            </div>
+            <div class="form-group"><label>ชื่อบัญชี</label><input type="text" id="setAccountName"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>SlipOK API</h2></div>
+          <div class="card-body">
+            <div class="form-group"><label>API Key</label><input type="text" id="setApiKey" placeholder="ใส่ API Key" class="mono"></div>
+            <div class="form-group"><label>Branch ID</label><input type="text" id="setBranchId" placeholder="branchId" class="mono"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>วิธีสั่งซื้อ</h2></div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>เนื้อหา (ลูกค้าจะเห็นในหน้าหลัก)</label>
+              <textarea id="setHowToOrder" rows="14" style="font-family: 'DM Sans', sans-serif; line-height: 1.6; resize: vertical;"></textarea>
+            </div>
+            <div style="padding: 12px 14px; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 8px; font-size: 12px; color: var(--text-muted);">
+              <strong style="color: var(--accent);">💡 เคล็ดลับ:</strong> ขึ้นต้นด้วย <code style="color: var(--accent);">1.</code> <code style="color: var(--accent);">2.</code> <code style="color: var(--accent);">3.</code> เพื่อแสดงเป็นการ์ดขั้นตอนสวยๆ — เว้นบรรทัดว่างระหว่างข้อ
+              <br><br>
+              <strong>ตัวอย่าง:</strong><br>
+              <code style="display: block; margin-top: 4px; color: var(--text); white-space: pre-line; font-family: 'JetBrains Mono', monospace; font-size: 11px;">1. หัวข้อขั้นที่หนึ่ง
+รายละเอียดเพิ่มเติม
+
+2. หัวข้อขั้นที่สอง
+รายละเอียด</code>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="saveSettings()" style="align-self: flex-start;">บันทึกการตั้งค่า</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- GAME MODAL -->
+<div class="modal-overlay" id="gameModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="gameModalTitle">เพิ่มเกมใหม่</h3>
+      <button class="modal-close" onclick="closeModal('gameModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="gameId">
+      <div class="form-group">
+        <label>รูปปก</label>
+        <label class="image-upload" id="gameImageUpload" for="gameImageFile">
+          <span class="image-upload-text">คลิกเพื่ออัปโหลดรูป (JPG/PNG/WEBP)</span>
+          <input type="file" id="gameImageFile" accept="image/*">
+        </label>
+        <div style="margin-top: 6px; font-size: 11px; color: var(--text-dim);">รูปจะอัปโหลดหลังกดบันทึก</div>
+      </div>
+      <div class="form-group"><label>ชื่อเกม</label><input type="text" id="gameName" placeholder="เช่น Free Fire"></div>
+      <div class="form-group"><label>คำอธิบาย</label><input type="text" id="gameDesc" placeholder="เช่น เติมเพชร Garena ส่งไอเทมไว"></div>
+      <div class="form-group"><label>ฟิลด์ที่ต้องกรอกตอนสั่งซื้อ</label><input type="text" id="gameFields" placeholder="เช่น Player ID, Server (คั่นด้วย ,)"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('gameModal')">ยกเลิก</button>
+      <button class="btn btn-primary" onclick="saveGame()">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGE MODAL -->
+<div class="modal-overlay" id="packageModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="packageModalTitle">เพิ่มแพ็คเกจ</h3>
+      <button class="modal-close" onclick="closeModal('packageModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="packageId">
+      <div class="form-group"><label>เกม</label><select id="packageGameId"></select></div>
+      <div class="form-group"><label>ชื่อแพ็คเกจ</label><input type="text" id="packageName" placeholder="เช่น 310 เพชร"></div>
+      <div class="form-row">
+        <div class="form-group"><label>ราคาขาย (บาท)</label><input type="number" id="packagePrice" placeholder="79" min="0" step="0.01"></div>
+        <div class="form-group"><label>ต้นทุน (ไม่บังคับ)</label><input type="number" id="packageCost" placeholder="65" min="0" step="0.01"></div>
+      </div>
+      <div class="form-group"><label>หมายเหตุ</label><input type="text" id="packageNote" placeholder="เช่น แพ็คยอดนิยม"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('packageModal')">ยกเลิก</button>
+      <button class="btn btn-primary" onclick="savePackage()">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXPORT MODAL -->
+<div class="modal-overlay" id="exportModal">
+  <div class="modal" style="max-width: 480px;">
+    <div class="modal-header">
+      <h3>Export ออเดอร์เป็น CSV</h3>
+      <button class="modal-close" onclick="closeModal('exportModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 18px;">
+        ส่งออกข้อมูลยอดขายสำหรับยื่นภาษีสรรพากร — เปิดในไฟล์ Excel/Google Sheets ได้ทันที พร้อมคำนวณ VAT 7% ให้
+      </p>
+
+      <div class="form-group">
+        <label>เลือกช่วงเวลา</label>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;">
+          <button class="btn btn-sm" onclick="setExportPreset('this_month')">เดือนนี้</button>
+          <button class="btn btn-sm" onclick="setExportPreset('last_month')">เดือนที่แล้ว</button>
+          <button class="btn btn-sm" onclick="setExportPreset('this_year')">ปีนี้</button>
+          <button class="btn btn-sm" onclick="setExportPreset('all')">ทั้งหมด</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>จากวันที่</label>
+          <input type="date" id="exportFrom">
+        </div>
+        <div class="form-group">
+          <label>ถึงวันที่</label>
+          <input type="date" id="exportTo">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>สถานะออเดอร์</label>
+        <select id="exportStatus">
+          <option value="paid">เฉพาะชำระสำเร็จ (สำหรับภาษี) — แนะนำ</option>
+          <option value="all">ทั้งหมด (รวม pending/cancelled)</option>
+          <option value="cancelled">เฉพาะยกเลิก</option>
+        </select>
+      </div>
+
+      <div style="padding: 12px 14px; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 8px; font-size: 12px; color: var(--text-muted);">
+        💡 ไฟล์ CSV จะมี: เลขที่ออเดอร์ • วันที่ • เกม/แพ็คเกจ • ลูกค้า • ยอดเงิน • <strong style="color: var(--accent);">ก่อน VAT</strong> • <strong style="color: var(--accent);">VAT 7%</strong> • รวมท้ายตาราง
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('exportModal')">ยกเลิก</button>
+      <button class="btn btn-primary" onclick="doExport()">ดาวน์โหลด CSV</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <div class="modal-header"><h3>รายละเอียดออเดอร์</h3><button class="modal-close" onclick="closeModal('orderModal')">×</button></div>
+    <div class="modal-body" id="orderModalBody"></div>
+  </div>
+</div>
+
+<!-- SLIP LIGHTBOX -->
+<div class="modal-overlay" id="slipLightbox" style="z-index: 150;">
+  <div style="max-width: 90vw; max-height: 90vh; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+    <img id="slipLightboxImg" src="" alt="สลิป" style="max-width: 100%; max-height: 80vh; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg);">
+    <div style="display: flex; gap: 16px; align-items: center;">
+      <span id="slipLightboxCaption" style="color: var(--text-muted); font-size: 13px;"></span>
+      <button class="btn" onclick="closeModal('slipLightbox')">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- Live indicator -->
+<div id="liveIndicator" title="กำลังเชื่อมต่อ..." style="position: fixed; bottom: 16px; left: 16px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--bg-3); border: 1px solid var(--border); border-radius: 100px; font-size: 11px; color: var(--text-muted); z-index: 90;">
+  <span id="liveDot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); transition: background 0.2s;"></span>
+  <span id="liveText">offline</span>
+</div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
